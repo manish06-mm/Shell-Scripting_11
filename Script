@@ -1,0 +1,52 @@
+BASH SCRIPT
+-----------
+
+#!/bin/bash
+
+echo "welcome to JDoodle"
+host="www.google.com"
+ping -c 1 host
+
+#Conditional Statements
+if [ $? -eq 0 ]
+then
+    echo "ok"
+else
+    echo "Not ok"
+fi
+
+#Function Usage
+function printstr(){
+    echo "Hello"
+}
+printstr
+
+#Calling a Function Inside another Function.
+function function2(){
+    echo "World"
+}
+function funinfun(){
+    echo "Hello"
+    function2
+}
+funinfun
+
+#Function call using only 1 arguments
+function city(){
+    echo "City name is :$1"
+}
+city Bangalore
+
+#Function call using only 2 arguments
+function city(){
+    echo "City name is :$2"
+    
+}
+city Bangalore Tumkur
+
+#Function call using All the arguments
+function city(){
+    echo "City name is :$@"
+    
+}
+city Bangalore Tumkur Mysore Delhi
